@@ -1,0 +1,17 @@
+# Environments
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[wb]
+*.so
+
+# Data & Results
+results/
+final_project_framework/results/
+*.xlsx
+*.csv
+
+# OS
+.DS_Store

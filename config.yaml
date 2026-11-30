@@ -1,0 +1,58 @@
+# Macroeconomic Analysis Framework Configuration
+
+fred_api_key: "${FRED_API_KEY}"
+
+country_profiles:
+  US:
+    source: "fred"
+    variables:
+      CPI_Inflation: "CPIAUCS"
+      Interest_Rate_3M: "FEDFUNDS"
+      Unemployment: "UNRATE"
+      Yield_10Y: "GS10"
+    target: "SP500"
+  Japan:
+    source: "local"
+    file_path: "data/Japan_economic_dataset.xlsx"
+    variables:
+      CPI_Inflation: "CPI inflation"
+      Interest_Rate_3M: "interest rate (3 month rates and yields)"
+      Unemployment: "unemployment"
+      Yield_10Y: "interest rate (10 year government bond yield)"
+    target: "Nikkei225"
+  Korea:
+    source: "local"
+    file_path: "data/Korea_economic_dataset.xlsx"
+    variables:
+      CPI_Inflation: "CPI inflation"
+      Interest_Rate_3M: "interest rate (3 month rates and yields)"
+      Unemployment: "unemployment"
+      Yield_10Y: "interest rate (10 year government bond yield)"
+    target: "KOSPI"
+  Germany:
+    source: "local"
+    file_path: "data/Germany_economic_dataset.xlsx"
+    variables:
+      CPI_Inflation: "CPI inflation"
+      Interest_Rate_3M: "interest rate (3 month rates and yields)"
+      Unemployment: "unemployment"
+      Yield_10Y: "interest rate (10 year government bond yield)"
+    target: "DAX"
+  GreatBritain:
+    source: "local"
+    file_path: "data/Great_Britain_dataset.xlsx"
+    variables:
+      CPI_Inflation: "CPI inflation"
+      Interest_Rate_3M: "interest rate (3 month rates and yields)"
+      Unemployment: "unemployment"
+      Yield_10Y: "interest rate (10 year government bond yield)"
+    target: "FTSE100"
+
+hyperparameters:
+  window_size: 5
+  variance_threshold: 0.95
+  cluster_count: 3
+  lstm_hidden_dim: 64
+  lstm_layers: 2
+  autoencoder_latent_dim: 4
+  test_split: 0.2
